@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Maman 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #fff7fa;
+  --warm: #ffe6ef;
+  --gold: #d96b9f;
+  --gold-light: #f4b6cf;
+  --rose: #c94f8a;
+  --text: #3a2530;
+  --text-light: #8a5f72;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* MUSIC */
+#music-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: rgba(255,247,250,0.95);
+  cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 4px 20px rgba(217,107,159,0.3);
+}
+
+#music-btn.playing {
+  animation: pulse-btn 2s infinite;
+}
+
+@keyframes pulse-btn {
+  0%,100% { box-shadow: 0 4px 20px rgba(217,107,159,0.3); }
+  50% { box-shadow: 0 4px 30px rgba(217,107,159,0.7); }
+}
+
+/* NAV */
+#nav-dots {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: transparent;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: var(--gold);
+  transform: scale(1.3);
+}
+
+/* HERO */
+#hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #ffffff 0%, #fff0f6 48%, #ffd6e6 100%);
+}
+
+.envelope-wrapper {
+  perspective: 1000px;
+  cursor: pointer;
+  margin-bottom: 40px;
+}
+
+.envelope {
+  width: 320px;
+  height: 220px;
+  position: relative;
+  transition: transform 0.5s ease;
+}
+
+.envelope:hover {
+  transform: scale(1.04) rotateY(5deg);
+}
+
+.env-body {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #ffffff, #ffd6e6);
+  border-radius: 4px;
+  border: 1.5px solid var(--gold-light);
+  position: relative;
+  box-shadow: 0 20px 60px rgba(217,107,159,0.25);
+  overflow: hidden;
+}
+
+.env-body::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(135deg, #ffd6e6, #f4b6cf);
+  clip-path: polygon(0 100%, 50% 0%, 100% 100%);
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(135deg, #ffffff, #ffd6e6);
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  transform-origin: top center;
+  transition: transform 0.5s ease;
+  z-index: 2;
+}
+
+.envelope:hover .env-flap {
+  transform: rotateX(-30deg);
+}
+
+.env-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--rose);
+  color: white;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  z-index: 3;
+}
+
+.hero-subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.4rem;
+  color: var(--gold);
+}
+
+.hero-hint {
+  font-family: 'Lato', sans-serif;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+
+/* LETTER */
+#letter {
+  background: linear-gradient(180deg, #ffd6e6 0%, #ffffff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+}
+
+.letter-paper {
+  max-width: 720px;
+  width: 100%;
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(217,107,159,0.25);
+  padding: 60px;
+  box-shadow: 0 30px 80px rgba(217,107,159,0.15);
+}
+
+.letter-date {
+  font-family: 'Lato', sans-serif;
+  text-align: right;
+  color: var(--text-light);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.letter-salutation,
+.letter-signature,
+.section-title,
+.closing-signature {
+  font-family: 'Dancing Script', cursive;
+  color: var(--gold);
+}
+
+.letter-salutation {
+  font-size: 2.3rem;
+  margin-bottom: 30px;
+}
+
+.letter-body p {
+  font-size: 1.25rem;
+  line-height: 2;
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+.letter-body em {
+  color: var(--rose);
+  font-style: normal;
+}
+
+.letter-signature {
+  font-size: 2rem;
+  text-align: right;
+  margin-top: 40px;
+}
+
+/* ALBUM */
+#album {
+  background: var(--cream);
+  padding: 80px 20px 120px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  text-align: center;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--text-light);
+  text-transform: uppercase;
+  margin-bottom: 60px;
+}
+
+.timeline {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.memory-card {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 80px;
+  align-items: flex-start;
+}
+
+.memory-card:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.memory-image {
+  flex: 1;
+}
+
+.memory-frame {
+  aspect-ratio: 4 / 3;
+  background: var(--warm);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 20px 60px rgba(217,107,159,0.2);
+}
+
+.memory-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+}
+
+.ph-icon {
+  font-size: 3rem;
+}
+
+.ph-text {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.add-photo-label {
+  display: none;
+}
+
+.memory-frame.has-photo .placeholder-img {
+  display: none;
+}
+
+.memory-content {
+  flex: 1;
+  padding-top: 20px;
+}
+
+.memory-year {
+  font-family: 'Lato', sans-serif;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.memory-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  margin: 12px 0;
+}
+
+.memory-text {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+.memory-tag {
+  display: inline-block;
+  margin-top: 16px;
+  border: 1px solid var(--gold-light);
+  padding: 5px 14px;
+  border-radius: 20px;
+  color: var(--gold);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* PHOTOS */
+#photos {
+  background: linear-gradient(180deg, #ffffff 0%, #fff0f6 100%);
+  padding: 80px 20px 120px;
+}
+
+.photo-gallery {
+  max-width: 1000px;
+  margin: 0 auto 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.photo-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 18px 50px rgba(217,107,159,0.22);
+}
+
+.empty-gallery {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 1.3rem;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+/* CLOSING */
+#closing {
+  background: linear-gradient(160deg, #ffffff 0%, #ffd6e6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.closing-heart {
+  font-size: 4rem;
+}
+
+.closing-quote {
+  max-width: 600px;
+  font-size: 1.7rem;
+  line-height: 1.8;
+  font-style: italic;
+  margin: 30px auto;
+}
+
+.closing-author {
+  font-family: 'Lato', sans-serif;
+  color: var(--text-light);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.closing-signature {
+  font-size: 2.7rem;
+  margin-top: 30px;
+}
+
+/* LIGHTBOX */
+#lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(40,20,30,0.9);
+  align-items: center;
+  justify-content: center;
+}
+
+#lightbox.open {
+  display: flex;
+}
+
+#lightbox img {
+  max-width: 90vw;
+  max-height: 85vh;
+}
+
+#lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 30px;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.file-input {
+  display: none;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 700px) {
+  #nav-dots {
+    display: none;
+  }
+
+  .memory-card,
+  .memory-card:nth-child(even) {
+    flex-direction: column;
+  }
+
+  .letter-paper {
+    padding: 36px 24px;
+  }
+
+  .section-title {
+    font-size: 2.3rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<button id="music-btn" onclick="toggleMusic()">🎵</button>
+
+<nav id="nav-dots">
+  <div class="dot active" onclick="scrollToSection(0)"></div>
+  <div class="dot" onclick="scrollToSection(1)"></div>
+  <div class="dot" onclick="scrollToSection(2)"></div>
+  <div class="dot" onclick="scrollToSection(3)"></div>
+  <div class="dot" onclick="scrollToSection(4)"></div>
+</nav>
+
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<section id="hero">
+  <div class="envelope-wrapper" onclick="scrollToSection(1)">
+    <div class="envelope">
+      <div class="env-body">
+        <div class="env-flap"></div>
+        <div class="env-seal">🌸</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="hero-subtitle">Pour toi, Maman</p>
+  <p class="hero-hint">Avec tout mon amour</p>
+</section>
+
+<section id="letter">
+  <div class="letter-paper reveal">
+    <div class="letter-date" id="letter-date"></div>
+
+    <div class="letter-salutation">Ma chère Maman,</div>
+
+    <div class="letter-body">
+      <p>
+        Il y a des mots qu'on garde trop longtemps au fond du cœur,
+        des mots qu'on croit inutiles parce que tu les sais déjà.
+        Aujourd'hui, j'ai voulu te les offrir quand même,
+        parce que <em>tu mérites de les lire et de sourire</em>.
+      </p>
+
+      <p>
+        Tu m'as appris ce qu'est la <em>force tranquille</em>,
+        celle qui ne crie pas, mais qui reste.
+        Celle qui aime sans compter.
+      </p>
+
+      <p>
+        Dans tous mes souvenirs les plus précieux, tu es là.
+        Toujours comme un fil d'or qui tient tout ensemble.
+      </p>
+
+      <p>
+        Chaque chose belle que je suis capable de faire,
+        chaque regard tendre que je pose sur la vie,
+        c'est <em>toi</em> que j'y retrouve.
+      </p>
+    </div>
+
+    <div class="letter-signature">Ton enfant, qui t'aime infiniment.</div>
+  </div>
+</section>
+
+<section id="album">
+  <h2 class="section-title reveal">Nos souvenirs</h2>
+  <p class="section-sub reveal">Un livre rien que pour toi</p>
+
+  <div class="timeline">
+
+    <div class="memory-card reveal">
+      <div class="memory-image">
+        <div class="memory-frame" id="frame-0">
+          <div class="placeholder-img">
+            <span class="ph-icon">📷</span>
+            <span class="ph-text">Clique pour ajouter une photo</span>
+          </div>
+          <input type="file" accept="image/*" class="file-input" id="upload-0" onchange="loadPhoto(this, 'frame-0')">
+        </div>
+      </div>
+
+      <div class="memory-content">
+        <div class="memory-year">✦ Toujours présente</div>
+        <div class="memory-title">Le premier matin du monde</div>
+        <p class="memory-text">
+          Ces matins où tu avais déjà tout préparé avant que je me réveille.
+          Tu étais mon monde entier, et tu le restes.
+        </p>
+        <span class="memory-tag">Amour inconditionnel</span>
+      </div>
+    </div>
+
+    <div class="memory-card reveal">
+      <div class="memory-image">
+        <div class="memory-frame" id="frame-1">
+          <div class="placeholder-img">
+            <span class="ph-icon">🌸</span>
+            <span class="ph-text">Clique pour ajouter une photo</span>
+          </div>
+          <input type="file" accept="image/*" class="file-input" id="upload-1" onchange="loadPhoto(this, 'frame-1')">
+        </div>
+      </div>
+
+      <div class="memory-content">
+        <div class="memory-year">✦ Ces instants précieux</div>
+        <div class="memory-title">Tes mains qui guérissent</div>
+        <p class="memory-text">
+          Tes mains ont toujours su consoler, rassurer et ramener la paix.
+        </p>
+        <span class="memory-tag">Douceur & réconfort</span>
+      </div>
+    </div>
+
+    <div class="memory-card reveal">
+      <div class="memory-image">
+        <div class="memory-frame" id="frame-2">
+          <div class="placeholder-img">
+            <span class="ph-icon">✨</span>
+            <span class="ph-text">Clique pour ajouter une photo</span>
+          </div>
+          <input type="file" accept="image/*" class="file-input" id="upload-2" onchange="loadPhoto(this, 'frame-2')">
+        </div>
+      </div>
+
+      <div class="memory-content">
+        <div class="memory-year">✦ Les fous rires</div>
+        <div class="memory-title">Rires qui n'en finissent plus</div>
+        <p class="memory-text">
+          Ces petits moments de joie sont devenus des trésors dans mon cœur.
+        </p>
+        <span class="memory-tag">Joie partagée</span>
+      </div>
+    </div>
+
+    <div class="memory-card reveal">
+      <div class="memory-image">
+        <div class="memory-frame" id="frame-3">
+          <div class="placeholder-img">
+            <span class="ph-icon">💗</span>
+            <span class="ph-text">Clique pour ajouter une photo</span>
+          </div>
+          <input type="file" accept="image/*" class="file-input" id="upload-3" onchange="loadPhoto(this, 'frame-3')">
+        </div>
+      </div>
+
+      <div class="memory-content">
+        <div class="memory-year">✦ Pour toujours</div>
+        <div class="memory-title">Dans mon cœur</div>
+        <p class="memory-text">
+          Les années passent, mais toi tu restes mon port d'attache.
+        </p>
+        <span class="memory-tag">Éternellement</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="photos">
+  <h2 class="section-title reveal">Voir mes photos</h2>
+  <p class="section-sub reveal">Toutes les photos ajoutées</p>
+
+  <div class="photo-gallery reveal">
+    <img src="./image/ma3.jpeg" alt="Photo de maman" onclick="openLightbox(this.src)">
+  </div>
+
+  <div class="photo-gallery reveal" id="photo-gallery">
+    <p class="empty-gallery">Bonne fête maman.</p>
+  </div>
+</section>
+
+<section id="closing">
+  <div class="closing-inner reveal">
+    <div class="closing-heart">💗</div>
+
+    <p class="closing-quote">
+      « Il y a un endroit dans le monde où l'on est toujours aimé :
+      c'est dans le cœur de sa maman. »
+    </p>
+
+    <p class="closing-author">— pour toi, toujours</p>
+
+    <div class="closing-signature">Je t'aime, Maman</div>
+  </div>
+</section>
+
+<script>
+document.getElementById('letter-date').textContent = '31 mai 2026';
+
+const sections = [
+  document.getElementById('hero'),
+  document.getElementById('letter'),
+  document.getElementById('album'),
+  document.getElementById('photos'),
+  document.getElementById('closing')
+];
+
+const dots = document.querySelectorAll('.dot');
+
+function scrollToSection(i) {
+  sections[i].scrollIntoView({ behavior: 'smooth' });
+}
+
+const revealEls = document.querySelectorAll('.reveal');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const index = sections.indexOf(entry.target);
+      dots.forEach(dot => dot.classList.remove('active'));
+      if (dots[index]) dots[index].classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(section => sectionObserver.observe(section));
+
+let audioCtx = null;
+let musicPlaying = false;
+let gainNode = null;
+let oscillators = [];
+
+function createMusic() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  gainNode = audioCtx.createGain();
+  gainNode.gain.value = 0.05;
+  gainNode.connect(audioCtx.destination);
+
+  const notes = [261.63, 329.63, 392.00, 523.25];
+  let i = 0;
+
+  function playNote() {
+    if (!musicPlaying || !audioCtx) return;
+
+    const osc = audioCtx.createOscillator();
+    const env = audioCtx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.value = notes[i % notes.length];
+
+    env.gain.setValueAtTime(0, audioCtx.currentTime);
+    env.gain.linearRampToValueAtTime(0.25, audioCtx.currentTime + 0.05);
+    env.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+
+    osc.connect(env);
+    env.connect(gainNode);
+
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.8);
+
+    oscillators.push(osc);
+    i++;
+
+    setTimeout(playNote, 700);
+  }
+
+  playNote();
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('music-btn');
+
+  if (!musicPlaying) {
+    musicPlaying = true;
+    btn.textContent = '🎶';
+    btn.classList.add('playing');
+    createMusic();
+  } else {
+    musicPlaying = false;
+    btn.textContent = '🎵';
+    btn.classList.remove('playing');
+
+    oscillators.forEach(osc => {
+      try { osc.stop(); } catch(e) {}
+    });
+
+    oscillators = [];
+
+    if (audioCtx) {
+      audioCtx.close();
+      audioCtx = null;
+      gainNode = null;
+    }
+  }
+}
+
+document.querySelectorAll('.memory-frame').forEach(frame => {
+  frame.addEventListener('click', function(e) {
+    if (e.target.tagName === 'IMG') return;
+
+    const input = this.querySelector('.file-input');
+    if (input) input.click();
+  });
+});
+
+function setPhoto(frame, src) {
+  frame.classList.add('has-photo');
+
+  let img = frame.querySelector('img');
+
+  if (!img) {
+    img = document.createElement('img');
+    img.alt = 'Photo souvenir';
+    frame.prepend(img);
+  }
+
+  img.src = src;
+
+  img.onclick = function(e) {
+    e.stopPropagation();
+    openLightbox(src);
+  };
+}
+
+function loadPhoto(input, frameId) {
+  if (!input.files || !input.files[0]) return;
+
+  const file = input.files[0];
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const src = e.target.result;
+    const frame = document.getElementById(frameId);
+
+    setPhoto(frame, src);
+
+    try {
+      localStorage.setItem('photo_' + frameId, src);
+    } catch(err) {
+      alert("La photo est trop grande. Essaie une image plus petite.");
+    }
+
+    updateGallery();
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function updateGallery() {
+  const gallery = document.getElementById('photo-gallery');
+  gallery.innerHTML = '';
+
+  let hasPhotos = false;
+
+  ['frame-0', 'frame-1', 'frame-2', 'frame-3'].forEach(id => {
+    const saved = localStorage.getItem('photo_' + id);
+
+    if (saved) {
+      hasPhotos = true;
+
+      const img = document.createElement('img');
+      img.src = saved;
+      img.alt = 'Photo souvenir';
+      img.onclick = function() {
+        openLightbox(saved);
+      };
+
+      gallery.appendChild(img);
+    }
+  });
+
+  if (!hasPhotos) {
+    gallery.innerHTML = '<p class="empty-gallery">Bonne fête maman.</p>';
+  }
+}
+
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+
+['frame-0', 'frame-1', 'frame-2', 'frame-3'].forEach(id => {
+  const saved = localStorage.getItem('photo_' + id);
+
+  if (saved) {
+    const frame = document.getElementById(id);
+    setPhoto(frame, saved);
+  }
+});
+
+updateGallery();
+</script>
+
+</body>
+</html>
